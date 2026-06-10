@@ -1,24 +1,43 @@
 <!DOCTYPE html>
 <html>
 <body style="margin:0;font-family:Arial;text-align:center;">
-<div id="akdt-time" style="font-size:18px;padding:10px;"></div>
+<div id="ak-time" style="font-size:18px;padding:10px;"></div>
 
 <script>
-function updateAKDTTime() {
+function updateAKTime() {
   const now = new Date();
-  const timeString = now.toLocaleTimeString("en-US", {
+
+  const formatter = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Anchorage",
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
-    hour12: true
+    hour12: true,
+    timeZoneName: "short"
   });
 
-  document.getElementById("akdt-time").textContent = "Current Time: " + timeString + " AKDT";
+  const parts = formatter.formatToParts(now);
+
+  let time = "";
+  let zone = "";
+
+  parts.forEach(part => {
+    if (part.type === "hour" || part.type === "minute" || part.type === "second") {
+      time += part.value;
+    } else if (part.type === "dayPeriod") {
+      time += " " + part.value;
+    } else if (part.type === "timeZoneName") {
+      zone = part.value;
+    } else if (part.type === "literal") {
+      time += part.value;
+    }
+  });
+
+  document.getElementById("ak-time").textContent = "Current Time: " + time + " " + zone;
 }
 
-updateAKDTTime();
-setInterval(updateAKDTTime, 1000);
+updateAKTime();
+setInterval(updateAKTime, 1000);
 </script>
 </body>
 </html>

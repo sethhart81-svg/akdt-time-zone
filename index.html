@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body style="margin:0;font-family:Arial;text-align:center;">
+<div id="akdt-time" style="font-size:18px;padding:10px;"></div>
+
+<script>
+function updateAKDTTime() {
+  const now = new Date();
+  const timeString = now.toLocaleTimeString("en-US", {
+    timeZone: "America/Anchorage",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true
+  });
+
+  document.getElementById("akdt-time").textContent = "Current Time: " + timeString + " AKDT";
+}
+
+updateAKDTTime();
+setInterval(updateAKDTTime, 1000);
+</script>
+</body>
+</html>
